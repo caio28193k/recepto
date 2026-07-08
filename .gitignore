@@ -1,0 +1,27 @@
+# segredos / variáveis de ambiente — NUNCA versionar
+.env
+*.env
+.env.*
+!.env.example
+
+# originais dos prints (não são servidos e podem conter dados sensíveis no cabeçalho)
+prints/*.jpg
+prints/*.jpeg
+prints/*.png
+prints/processar.py
+
+# scripts de backend / infra (n8n) — não pertencem ao repositório da landing
+n8n/
+
+# criativos de anúncio (não fazem parte da landing; pesados)
+Criativos/
+Criativos 2/
+
+# cache do python
+__pycache__/
+*.pyc
+
+# sistema
+.DS_Store
+Thumbs.db
+desktop.ini
