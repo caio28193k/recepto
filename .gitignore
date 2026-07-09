@@ -21,6 +21,9 @@ Criativos 2/
 __pycache__/
 *.pyc
 
+# backups locais (não versionar)
+*.bak
+
 # sistema
 .DS_Store
 Thumbs.db

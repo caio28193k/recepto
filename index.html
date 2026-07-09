@@ -20,11 +20,11 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=28399670376287798&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
-<title>Recepto | IA que atende, qualifica e agenda os leads da sua clínica de estética</title>
-<meta name="description" content="Sua clínica de estética investe em anúncio e perde lead por demora no WhatsApp? O Recepto responde em segundos, qualifica e agenda. Teste a IA agora, sem cadastro, e peça seu diagnóstico gratuito.">
+<title>Recepto | IA que atende e agenda sua clínica de estética 24h no WhatsApp</title>
+<meta name="description" content="Sua clínica fecha, mas o paciente chama de madrugada e no domingo. O Recepto responde na hora, tira dúvidas e agenda no WhatsApp da sua clínica de estética, 24h por dia. Diagnóstico gratuito.">
 <meta name="theme-color" content="#4f46e5">
-<meta property="og:title" content="Recepto: a recepção digital da sua clínica de estética">
-<meta property="og:description" content="IA que atende cada lead em segundos, qualifica e agenda direto no WhatsApp. Teste agora, sem cadastro. Diagnóstico gratuito de 15 minutos.">
+<meta property="og:title" content="Sua clínica fecha às 18h. O Recepto continua agendando a noite toda.">
+<meta property="og:description" content="Recepção digital com IA que responde na hora, tira dúvidas e agenda no WhatsApp da sua clínica de estética. 24h por dia, sem sobrecarregar a equipe.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M8 11a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-7l-4 4v-4a3 3 0 0 1-2-3z' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,7 +51,7 @@ body{
 }
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em;font-weight:800}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:0;font-weight:800}
 h1{font-size:clamp(2rem,5.4vw,3.35rem)}
 h2{font-size:clamp(1.65rem,3.8vw,2.5rem)}
 p{margin:0}
@@ -69,6 +69,12 @@ section{scroll-margin-top:80px}
   transition:transform .12s ease, box-shadow .18s ease, background .18s ease;line-height:1.1;text-align:center}
 .btn:active{transform:translateY(1px)}
 .btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.btn{min-height:44px}
+
+/* foco de teclado visível (acessibilidade) */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+.btn:focus-visible,.pill:focus-visible{border-radius:999px}
+.footer :focus-visible,.stats :focus-visible{outline-color:#a5b4fc}
 .btn-cta{background:var(--cta);color:#fff;box-shadow:0 12px 24px -10px rgba(255,107,94,.55)}
 .btn-cta:hover{background:var(--cta-dark);box-shadow:0 16px 30px -10px rgba(255,107,94,.6)}
 .btn-ghost{background:#fff;color:var(--brand);border-color:var(--brand-soft)}
@@ -82,7 +88,7 @@ section{scroll-margin-top:80px}
 /* header */
 .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .site-header .container{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.22rem;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.22rem;letter-spacing:0;text-decoration:none;color:var(--ink)}
 .logo svg{width:30px;height:30px;flex:none}
 .logo b{color:var(--brand)}
 .header-cta{font-size:.92rem;padding:11px 20px}
@@ -104,7 +110,7 @@ section{scroll-margin-top:80px}
 }
 
 /* chat card */
-.phone{background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow-lg);padding:14px;max-width:390px;margin-inline:auto;width:100%}
+.phone{background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow-lg);padding:14px;max-width:390px;margin-inline:auto;width:100%;position:relative}
 .phone-top{display:flex;align-items:center;gap:10px;padding:6px 6px 12px;border-bottom:1px solid var(--line)}
 .phone-avatar{width:38px;height:38px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
 .phone-name{font-weight:700;font-size:.95rem;line-height:1.2}
@@ -123,7 +129,21 @@ section{scroll-margin-top:80px}
 @keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
 .js .chat.animate .msg{display:none}
 .js .chat.animate .msg.show{display:flex;animation:pop .28s ease}
+.js .chat.animate .typing{display:none}
+.js .chat.animate.is-typing .typing{display:flex}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero-visual{position:relative}
+.hero-phone{overflow:hidden}
+.hero-phone .chat{min-height:350px}
+.handoff-card{margin:12px 4px 2px;padding:12px 13px;border:1px solid #d8f3df;background:#f1fdf5;border-radius:16px;display:grid;gap:6px;box-shadow:0 10px 26px -18px rgba(22,163,74,.45)}
+.handoff-card .top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.78rem;font-weight:800;color:var(--good);text-transform:uppercase;letter-spacing:.04em}
+.handoff-card .lead-line{font-size:.9rem;font-weight:700;color:var(--ink);line-height:1.35}
+.handoff-card .meta{display:flex;flex-wrap:wrap;gap:7px}
+.handoff-card .meta span{background:#fff;border:1px solid #d8f3df;border-radius:999px;padding:5px 8px;font-size:.76rem;color:#356348;font-weight:700}
+.workflow-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px auto 0;max-width:390px}
+.workflow-mini .flow-step{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:14px;padding:10px 8px;text-align:center}
+.flow-step b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;margin:0 auto 6px;background:var(--brand-soft);color:var(--brand);font-size:.78rem}
+.flow-step span{display:block;font-size:.76rem;font-weight:800;line-height:1.25;color:var(--ink)}
 
 /* stats strip */
 .stats{background:var(--bg-dark);color:#e4e4f7}
@@ -132,7 +152,7 @@ section{scroll-margin-top:80px}
 .stat-cell{text-align:center;display:flex;flex-direction:column;gap:5px}
 .stat-cell .big{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:800;color:#fff;line-height:1.1}
 .stat-cell .lbl{font-size:.94rem;color:#c7c6e8;max-width:30ch;margin-inline:auto}
-.stat-cell .src{font-size:.74rem;color:#8b8ab0}
+.stat-cell .src{font-size:.8rem;color:#a3a2c8}
 
 /* calculator */
 .calc-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);padding:clamp(22px,4vw,36px);display:grid;gap:28px}
@@ -145,20 +165,9 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
 .calc-out .cap{font-size:.9rem;color:#c7c6e8;font-weight:600}
 .calc-out .money{font-size:clamp(2rem,4.5vw,2.7rem);font-weight:800;line-height:1.1;margin:8px 0 2px}
 .calc-out .year{font-size:.95rem;color:#c7c6e8;margin-bottom:6px}
+.calc-mini{display:inline-flex;align-items:center;justify-content:center;min-height:34px;margin:8px auto 0;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:.86rem;font-weight:800}
+.calc-roi{max-width:34ch;margin:12px auto 0;color:#dedcff;font-size:.88rem;line-height:1.45}
 .calc-note{font-size:.8rem;color:var(--muted);margin-top:14px}
-
-/* compare table */
-.compare{overflow-x:auto;margin-top:36px;-webkit-overflow-scrolling:touch}
-.compare table{border-collapse:separate;border-spacing:0;width:100%;min-width:620px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
-.compare th,.compare td{padding:13px 14px;font-size:.92rem;text-align:center;border-bottom:1px solid var(--line)}
-.compare thead th{background:var(--bg-soft);font-size:.86rem;line-height:1.3}
-.compare tr:last-child td{border-bottom:0}
-.compare td:first-child,.compare thead th:first-child{text-align:left;font-weight:600;min-width:180px}
-.compare .rec{background:#f6f5ff}
-.compare thead th.rec{background:var(--brand);color:#fff}
-.compare td.rec{font-weight:700;color:var(--brand)}
-.compare .no{color:var(--bad);font-weight:700}
-.compare .meh{color:#b45309;font-size:.84rem}
 
 /* honeypot + form err */
 .hp{position:absolute!important;left:-9999px!important;opacity:0;height:0;width:0;pointer-events:none}
@@ -192,8 +201,6 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
 .pstep b{display:block;font-size:.98rem}
 .pstep small{color:var(--muted);font-size:.86rem;line-height:1.45;display:block;margin-top:2px}
 
-/* integrações */
-.integr{text-align:center}
 .integr-pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
 .ipill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:11px 18px;font-weight:700;font-size:.92rem;box-shadow:var(--shadow)}
 
@@ -203,7 +210,7 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
 .price-card:before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--brand),var(--cta))}
 .price-badge{display:inline-block;background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:16px}
 .price-from{color:var(--muted);font-weight:600;font-size:.95rem}
-.price-value{font-size:clamp(2.6rem,7vw,3.4rem);font-weight:800;color:var(--ink);line-height:1;letter-spacing:-.03em}
+.price-value{font-size:clamp(2.6rem,7vw,3.4rem);font-weight:800;color:var(--ink);line-height:1;letter-spacing:0}
 .price-value span{font-size:1.1rem;font-weight:700;color:var(--muted)}
 .price-sub{margin-top:14px;font-size:.94rem;color:var(--ink);background:var(--bg-soft);border-radius:var(--r-sm);padding:11px 14px}
 .price-sub s{color:var(--muted)}
@@ -234,6 +241,25 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
 .feat .tick{margin-top:3px}
 .feat b{font-weight:700}
 .note-strong{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:var(--r);padding:18px 20px;margin-top:8px;font-weight:600}
+.delivery-grid{display:grid;gap:14px;margin:26px 0 6px}
+@media(min-width:760px){.delivery-grid{grid-template-columns:repeat(4,1fr)}}
+.delivery-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);min-height:154px}
+.delivery-card .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:.88rem;margin-bottom:12px}
+.delivery-card b{display:block;font-size:1rem;line-height:1.25;margin-bottom:6px}
+.delivery-card p{color:var(--muted);font-size:.9rem;line-height:1.45}
+.diy-split{display:grid;gap:16px;margin-top:34px}
+@media(min-width:820px){.diy-split{grid-template-columns:1fr 1fr}}
+.split-card{border-radius:var(--r-lg);padding:clamp(22px,3vw,30px);border:1px solid var(--line);box-shadow:var(--shadow)}
+.split-card h3{font-size:clamp(1.18rem,2vw,1.45rem);margin-bottom:16px}
+.split-card ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.split-card li{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.split-card .mk{font-weight:800;flex:none}
+.split-card.blank{background:#fff}
+.split-card.blank .mk{color:var(--bad)}
+.split-card.ready{background:linear-gradient(160deg,#4f46e5,#1e1b4b);color:#eef0ff}
+.split-card.ready h3{color:#fff}
+.split-card.ready .mk{color:#c7c5ff}
+.split-card.ready li{color:#eef0ff}
 
 /* demo */
 .demo-wrap{display:grid;gap:clamp(26px,4vw,44px);align-items:center}
@@ -259,13 +285,6 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
 .step p{font-size:.92rem;color:var(--muted)}
 .reassure{margin-top:26px;text-align:center;font-weight:700;color:var(--brand)}
 
-/* guarantee */
-.guarantee{background:linear-gradient(160deg,#4f46e5,#1e1b4b);color:#eef0ff;border-radius:var(--r-lg);padding:clamp(28px,5vw,44px);box-shadow:var(--shadow-lg)}
-.guarantee h2{color:#fff}
-.guarantee ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
-.guarantee li{display:flex;gap:12px;align-items:flex-start;font-size:1.03rem}
-.guarantee .tick{color:#c7c5ff}
-
 /* founder / authority */
 .auth-wrap{display:grid;gap:32px;align-items:center}
 @media(min-width:860px){.auth-wrap{grid-template-columns:1fr 320px}}
@@ -276,14 +295,6 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
 .founder p{color:var(--muted);font-size:.95rem}
 .stat{font-size:clamp(1.1rem,2vw,1.35rem);font-weight:700;line-height:1.4;margin-top:18px}
 .stat em{color:var(--brand);font-style:normal}
-
-/* founding partners */
-.founding{background:var(--bg-dark);color:#dff1ee}
-.founding .box{max-width:760px;margin:0 auto;text-align:center}
-.founding h2{color:#fff}
-.founding p{color:#bfe0db;margin-top:16px}
-.pill-count{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:700;padding:9px 18px;border-radius:999px;margin-top:24px}
-.dot{width:9px;height:9px;border-radius:50%;background:#ffd27a;box-shadow:0 0 0 4px rgba(255,210,122,.25);flex:none}
 
 /* for who */
 .who{display:grid;gap:18px}
@@ -316,6 +327,9 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
 .final-list{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:13px}
 .final-list li{display:flex;gap:11px;align-items:flex-start;font-weight:600}
 .final-list .tick{margin-top:3px}
+.trust-strip{display:grid;gap:8px;margin-top:22px}
+.trust-item{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;font-size:.9rem;font-weight:700;color:var(--ink);box-shadow:var(--shadow)}
+.trust-item span{color:var(--brand);font-weight:900;line-height:1.1}
 .formcard{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);padding:clamp(22px,3.5vw,34px)}
 .formcard h3{font-size:1.3rem;margin-bottom:6px}
 .progress{height:7px;background:#eef2f1;border-radius:999px;overflow:hidden;margin:16px 0 6px}
@@ -324,11 +338,12 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
 .quiz-q{margin-bottom:20px}
 .quiz-label{font-weight:700;margin-bottom:10px}
 .pills{display:flex;flex-wrap:wrap;gap:9px}
-.pill{font-family:inherit;font-size:.93rem;font-weight:600;padding:11px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:all .14s ease}
+.pill{font-family:inherit;font-size:.93rem;font-weight:600;padding:11px 16px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:all .14s ease}
 .pill:hover{border-color:var(--brand-2)}
 .pill.active{background:var(--brand);border-color:var(--brand);color:#fff}
 .field{margin-bottom:16px}
 .field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
+.req{color:var(--cta);font-weight:800}
 .field input{width:100%;font-family:inherit;font-size:1rem;padding:13px 15px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:#fbfdfd;transition:border .15s}
 .field input:focus{outline:none;border-color:var(--brand);background:#fff}
 .field .hint{font-size:.82rem;color:var(--muted);margin-top:5px}
@@ -358,8 +373,65 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
 .mcta.show{transform:none}
 @media(min-width:760px){.mcta{display:none}}
 
+/* mobile performance and fit */
+@media(max-width:640px){
+  :root{
+    --shadow:0 8px 20px -16px rgba(20,18,53,.18);
+    --shadow-lg:0 16px 34px -24px rgba(20,18,53,.28);
+    --pad:18px;
+  }
+  body{font-size:15.5px}
+  h1{font-size:2rem;letter-spacing:0}
+  h2{font-size:1.58rem;letter-spacing:0}
+  .site-header{background:#fff;backdrop-filter:none}
+  .site-header .container{height:58px}
+  .logo{font-size:1.12rem}
+  .logo svg{width:28px;height:28px}
+  .section{padding-block:42px}
+  .hero .container{padding-block:28px 38px;gap:22px}
+  .hero-sub{max-width:none;margin-top:14px;font-size:.98rem}
+  .hero-cta{margin-top:20px;gap:10px}
+  .hero-cta .btn{width:100%;padding:14px 18px;font-size:.96rem}
+  .hero-badges{margin-top:16px;gap:8px 12px;font-size:.82rem}
+  .hero-visual{width:100%;max-width:342px;margin-inline:auto}
+  .phone{border-radius:20px;padding:10px;box-shadow:var(--shadow)}
+  .phone-top{padding:4px 4px 8px}
+  .phone-avatar{width:32px;height:32px;font-size:.88rem}
+  .phone-name{font-size:.86rem}
+  .phone-status{font-size:.7rem}
+  .chat{gap:7px;padding:10px 2px 0}
+  .hero-phone .chat{min-height:262px}
+  .msg{max-width:92%}
+  .msg .bubble{padding:8px 10px;font-size:.82rem;line-height:1.35}
+  .typing{padding:9px 12px}
+  .hide-mobile-msg{display:none!important}
+  .handoff-card{margin-top:10px;padding:10px;border-radius:14px;gap:5px}
+  .handoff-card .top{font-size:.66rem;letter-spacing:.03em}
+  .handoff-card .lead-line{font-size:.8rem}
+  .handoff-card .meta{gap:5px}
+  .handoff-card .meta span{font-size:.68rem;padding:4px 7px}
+  .workflow-mini{gap:6px;margin-top:10px}
+  .workflow-mini .flow-step{padding:8px 4px;border-radius:12px;box-shadow:none}
+  .flow-step b{width:22px;height:22px;margin-bottom:5px}
+  .flow-step span{font-size:.68rem;line-height:1.2}
+  .stats .container{padding-block:28px}
+  .delivery-grid{gap:10px}
+  .delivery-card{min-height:0;padding:15px;box-shadow:var(--shadow)}
+  .delivery-card .num{width:30px;height:30px;margin-bottom:10px}
+  .split-card{padding:20px;box-shadow:var(--shadow)}
+  .print-card,.card,.formcard,.price-card,.founder{box-shadow:var(--shadow)}
+  .card:hover{transform:none;box-shadow:var(--shadow)}
+  .mcta{background:#fff;backdrop-filter:none}
+}
+
+@supports(content-visibility:auto){
+  .stats,.section,.footer{content-visibility:auto;contain-intrinsic-size:720px}
+  .stats{contain-intrinsic-size:230px}
+  .section.final{contain-intrinsic-size:900px}
+}
+
 /* reveal */
-.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease, transform .6s ease}
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .4s ease, transform .4s ease}
 .js .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -387,21 +459,21 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
     <div class="container">
       <div class="hero-text">
         <span class="eyebrow">IA para clínicas de estética</span>
-        <h1>Pare de pagar por leads que <span>somem no WhatsApp</span> da sua clínica</h1>
-        <p class="hero-sub lead">O Recepto atende cada novo lead em segundos, separa quem só está pesquisando de quem realmente quer agendar e entrega o contato pronto para a sua equipe fechar. Montamos tudo sob medida para a sua clínica de estética. Você não configura nada.</p>
+        <h1>Sua clínica fecha às 18h. O Recepto <span>continua agendando a noite toda.</span></h1>
+        <p class="hero-sub lead">É como ter uma recepcionista que nunca sai do WhatsApp: responde na hora, tira as dúvidas de valor e horário, e marca a avaliação direto na sua agenda. De dia, de madrugada e no domingo, sem sobrecarregar a sua equipe.</p>
         <div class="hero-cta">
           <a href="#diagnostico" class="btn btn-cta btn-lg">Quero meu diagnóstico gratuito</a>
-          <a href="https://wa.me/553888035618?text=Quero%20testar%20o%20Recepto" class="btn btn-ghost btn-lg" target="_blank" rel="noopener">▶ Testar a IA agora</a>
+          <a href="https://wa.me/553888035618?text=Quero%20testar%20o%20Recepto" class="btn btn-ghost btn-lg" target="_blank" rel="noopener">Testar no WhatsApp agora</a>
         </div>
-        <p class="cta-note">O diagnóstico leva 15 minutos e não tem compromisso. O teste é imediato: sem cadastro, basta enviar uma mensagem.</p>
+        <p class="cta-note">Você pode testar a IA antes. O diagnóstico mostra onde sua clínica perde agendamentos e o que dá para automatizar.</p>
         <div class="hero-badges">
-          <span><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.7 5.3 8 14 3.3 9.3l1.4-1.4L8 11.2l7.3-7.3z" fill="currentColor"/></svg> Teste na hora, sem cadastro</span>
+          <span><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.7 5.3 8 14 3.3 9.3l1.4-1.4L8 11.2l7.3-7.3z" fill="currentColor"/></svg> Atende 24 horas, todo dia</span>
           <span><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.7 5.3 8 14 3.3 9.3l1.4-1.4L8 11.2l7.3-7.3z" fill="currentColor"/></svg> Sob medida para estética</span>
           <span><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.7 5.3 8 14 3.3 9.3l1.4-1.4L8 11.2l7.3-7.3z" fill="currentColor"/></svg> Montado e acompanhado por pessoas</span>
         </div>
       </div>
       <div class="hero-visual reveal">
-        <div class="phone">
+        <div class="phone hero-phone">
           <div class="phone-top">
             <div class="phone-avatar">R</div>
             <div>
@@ -409,13 +481,26 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
               <div class="phone-status">● online agora</div>
             </div>
           </div>
-          <div class="chat">
-            <div class="msg bot"><div class="bubble">Oi! 👋 Vi que você tem interesse em uma avaliação. Posso te fazer 2 perguntas rápidas para já te direcionar?</div></div>
-            <div class="msg user"><div class="bubble">Pode sim</div></div>
-            <div class="msg bot"><div class="bubble">Qual procedimento você procura?</div></div>
+          <div class="chat animate" data-chat-demo aria-label="Demonstração de atendimento automatizado">
+            <div class="msg bot"><div class="bubble">Oi! 👋 Posso te fazer 2 perguntas rápidas para agendar sua avaliação?</div></div>
+            <div class="msg user hide-mobile-msg"><div class="bubble">Pode sim</div></div>
+            <div class="msg bot hide-mobile-msg"><div class="bubble">Qual procedimento você procura?</div></div>
             <div class="msg user"><div class="bubble">Harmonização facial</div></div>
-            <div class="msg bot"><div class="bubble">Perfeito 🙌 Já reservei um horário para a sua avaliação e passei tudo para a equipe. ✅</div></div>
+            <div class="msg bot"><div class="bubble">Tenho terça às 15h ou quinta às 10h. Qual fica melhor?</div></div>
+            <div class="msg user"><div class="bubble">Quinta às 10h</div></div>
+            <div class="msg bot"><div class="bubble">Perfeito 🙌 Avaliação confirmada e lead enviado para a equipe. ✅</div></div>
+            <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
           </div>
+          <div class="handoff-card">
+            <div class="top"><span>Lead qualificado entregue</span><span>17:18</span></div>
+            <div class="lead-line">Harmonização facial · quinta às 10h · intenção alta</div>
+            <div class="meta"><span>Agenda conectada</span><span>Equipe avisada</span><span>Follow-up pronto</span></div>
+          </div>
+        </div>
+        <div class="workflow-mini" aria-label="Bastidores da implementação">
+          <div class="flow-step"><b>1</b><span>Fluxo montado</span></div>
+          <div class="flow-step"><b>2</b><span>Automação nos bastidores</span></div>
+          <div class="flow-step"><b>3</b><span>Pronto rodando</span></div>
         </div>
       </div>
     </div>
@@ -486,21 +571,15 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
   <section class="section soft" id="problema">
     <div class="container">
       <div class="head left reveal">
-        <span class="eyebrow">O problema real</span>
-        <h2>O problema não é gerar mais leads. É perder os que você já pagou.</h2>
+        <span class="eyebrow">Onde a agenda vaza</span>
+        <h2>Não falta paciente interessado. Falta resposta na hora em que ele chama.</h2>
+        <p class="lead" style="margin-top:14px">O interesse do paciente tem prazo de validade curto. Existem três momentos em que a sua clínica quase sempre perde essa janela:</p>
       </div>
-      <div class="pain-body lead reveal">
-        <p>Todos os dias sua clínica investe em anúncio para atrair contatos no WhatsApp. O lead chega, pergunta sobre valor, procedimento ou horário… e espera. Cinco minutos. Uma hora. Às vezes, o dia inteiro.</p>
-        <p>Quando alguém finalmente responde, a paciente já marcou na concorrente ou simplesmente esfriou. E o investimento em anúncio virou o quê? Agenda com horários vazios, equipe tentando recuperar conversas antigas e você sem saber quais contatos valiam a pena.</p>
+      <div class="cards reveal">
+        <div class="card"><h3>A secretária não é elástica</h3><p>Enquanto ela atende quem está na cadeira, emite nota ou fala no telefone, o WhatsApp fica esperando. E o paciente novo não espera: ou é atendido na hora, ou desiste.</p></div>
+        <div class="card"><h3>O paciente chama fora do horário</h3><p>Procedimento de valor mais alto a pessoa pesquisa à noite e no fim de semana, justo quando a clínica está fechada. Na segunda de manhã, a mensagem já esfriou.</p></div>
+        <div class="card"><h3>A concorrente responde primeiro</h3><p>Passou de 10 minutos sem resposta, a pessoa abre o perfil da clínica ao lado e agenda por lá. Quem responde primeiro, agenda primeiro.</p></div>
       </div>
-      <ul class="pain-list reveal">
-        <li><span class="x">✕</span> Lead esperando resposta enquanto o interesse esfria</li>
-        <li><span class="x">✕</span> WhatsApp desorganizado: curioso, paciente e fornecedor no mesmo lugar</li>
-        <li><span class="x">✕</span> Secretária respondendo “quanto custa?” pela 20ª vez no dia</li>
-        <li><span class="x">✕</span> Nenhum filtro entre quem só perguntou e quem quer agendar</li>
-        <li><span class="x">✕</span> Follow-up que depende da memória de alguém e, por isso, não acontece</li>
-        <li><span class="x">✕</span> Site que informa, mas não conduz o visitante à ação</li>
-      </ul>
     </div>
   </section>
 
@@ -510,7 +589,7 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
       <div class="head left reveal">
         <span class="eyebrow">Faça a conta</span>
         <h2>Quanto isso está custando à sua clínica?</h2>
-        <p class="lead" style="margin-top:14px">Ajuste os números para o seu cenário e veja a estimativa. Não é uma conta agradável, mas é melhor enxergá-la agora do que seguir pagando sem perceber.</p>
+        <p class="lead" style="margin-top:14px">Antes de pensar se uma IA custa caro, veja quanto pode estar custando continuar respondendo tarde.</p>
       </div>
       <div class="calc-card reveal">
         <div class="calc-inputs">
@@ -529,9 +608,11 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
           <p class="calc-note">Estimativa conservadora: considera que apenas 2 em cada 10 leads bem atendidos se tornam pacientes. No diagnóstico, refazemos o cálculo com os seus números reais.</p>
         </div>
         <div class="calc-out">
-          <div class="cap">Escapando pelo seu WhatsApp, por mês:</div>
+          <div class="cap">Perda estimada por mês:</div>
           <div class="money" id="calcMoney">R$ 3.600</div>
           <div class="year" id="calcYear">R$ 43.200 por ano</div>
+          <div class="calc-mini" id="calcAppts">6 agendamentos podem estar escapando</div>
+          <p class="calc-roi">Com 1 paciente recuperado no mês, o Recepto já pode se pagar em muitos casos.</p>
           <a href="#diagnostico" class="btn btn-cta" style="margin-top:14px">Quero recuperar esse valor</a>
         </div>
       </div>
@@ -549,72 +630,59 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
         <p>O Recepto não é mais um chatbot genérico instalado no WhatsApp para responder “olá, como posso ajudar?”. É um atendimento desenhado para a <b>sua</b> clínica: conversa no tom certo, entende o que a pessoa procura, faz as perguntas que qualificam e conduz o lead até o próximo passo: agendar ou falar com a sua equipe.</p>
       </div>
       <div class="prod-steps reveal">
-        <div class="pstep"><span class="pn">1</span><div><b>Responde em segundos</b><small>Todo lead novo é atendido na hora, 24 horas por dia, inclusive nos fins de semana.</small></div></div>
-        <div class="pstep"><span class="pn">2</span><div><b>Qualifica a conversa</b><small>Pergunta procedimento, urgência e histórico. Separa quem está pesquisando de quem quer agendar.</small></div></div>
-        <div class="pstep"><span class="pn">3</span><div><b>Agenda e notifica você</b><small>Marca direto na sua agenda e entrega o lead pronto no seu WhatsApp.</small></div></div>
+        <div class="pstep"><span class="pn">1</span><div><b>O paciente chama</b><small>Por indicação, Google Maps ou Instagram, ele manda a primeira mensagem no seu WhatsApp.</small></div></div>
+        <div class="pstep"><span class="pn">2</span><div><b>O Recepto atende na hora</b><small>Responde em segundos, no tom da sua clínica, tira as dúvidas de sempre e entende o que a pessoa procura.</small></div></div>
+        <div class="pstep"><span class="pn">3</span><div><b>A agenda enche</b><small>Mostra os horários livres, marca a avaliação direto na sua agenda e avisa você. Sem esforço da equipe.</small></div></div>
       </div>
       <div class="note-strong reveal">Você recebe apenas quem interessa. O curioso e as perguntas repetidas, o Recepto resolve sozinho.</div>
+      <div class="delivery-grid reveal" aria-label="O que entregamos pronto">
+        <div class="delivery-card">
+          <span class="num">01</span>
+          <b>Roteiro sob medida</b>
+          <p>Perguntas, respostas e tom de voz criados para os procedimentos da sua clínica.</p>
+        </div>
+        <div class="delivery-card">
+          <span class="num">02</span>
+          <b>Fluxo implementado</b>
+          <p>A automação fica montada, testada e conectada ao seu WhatsApp e agenda.</p>
+        </div>
+        <div class="delivery-card">
+          <span class="num">03</span>
+          <b>Entrega para a equipe</b>
+          <p>O lead chega com procedimento, intenção, horário e próximo passo combinados.</p>
+        </div>
+        <div class="delivery-card">
+          <span class="num">04</span>
+          <b>Ajuste contínuo</b>
+          <p>Acompanhamos o que funciona e refinamos o atendimento depois de ir ao ar.</p>
+        </div>
+      </div>
       <div class="feat-grid reveal">
         <div class="feat"><span class="tick">✓</span><div>Responde <b>todo contato novo em segundos</b>, a qualquer hora</div></div>
         <div class="feat"><span class="tick">✓</span><div>Explica seus serviços e conduz o lead até a avaliação</div></div>
-        <div class="feat"><span class="tick">✓</span><div>Faz as perguntas de qualificação que sua secretária faria</div></div>
         <div class="feat"><span class="tick">✓</span><div>Identifica quem tem intenção real e <b>sinaliza os leads quentes</b></div></div>
-        <div class="feat"><span class="tick">✓</span><div>Separa curioso de paciente antes de ocupar o tempo da equipe</div></div>
         <div class="feat"><span class="tick">✓</span><div>Envia lembrete e follow-up automaticamente, sem depender de planilha</div></div>
       </div>
 
-      <div class="compare reveal">
-        <table>
-          <thead>
-            <tr>
-              <th>O que importa na prática</th>
-              <th>Robô de menu<br><span style="font-weight:400;font-size:.78rem">“digite 1, digite 2”</span></th>
-              <th>Plataforma DIY<br><span style="font-weight:400;font-size:.78rem">você configura tudo</span></th>
-              <th class="rec">Recepto</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Entende o paciente escrevendo livremente</td><td class="no">✕</td><td class="meh">depende da sua configuração</td><td class="rec">✓</td></tr>
-            <tr><td>Conversa no tom da sua clínica</td><td class="no">✕</td><td class="meh">se você escrever</td><td class="rec">✓ sob medida</td></tr>
-            <tr><td>Qualifica e prioriza os leads</td><td class="no">✕</td><td class="meh">manual</td><td class="rec">✓</td></tr>
-            <tr><td>Agenda direto na sua agenda</td><td class="no">✕</td><td class="meh">depende do plano</td><td class="rec">✓</td></tr>
-            <tr><td>Follow-up automático</td><td class="no">✕</td><td class="meh">manual</td><td class="rec">✓</td></tr>
-            <tr><td>Quem monta, testa e ajusta</td><td>você</td><td>você</td><td class="rec">nós</td></tr>
-          </tbody>
-        </table>
+      <div class="diy-split reveal" aria-label="Comparação entre a rotina atual e a rotina com o Recepto">
+        <div class="split-card blank">
+          <h3>Antes do Recepto</h3>
+          <ul>
+            <li><span class="mk">×</span><span>WhatsApp acumula mensagens quando a equipe está ocupada.</span></li>
+            <li><span class="mk">×</span><span>Lead chama à noite e esfria antes da resposta.</span></li>
+            <li><span class="mk">×</span><span>Preço, dúvidas e follow-up dependem de alguém lembrar.</span></li>
+          </ul>
+        </div>
+        <div class="split-card ready">
+          <h3>Depois do Recepto</h3>
+          <ul>
+            <li><span class="mk">✓</span><span>Cada contato novo recebe resposta em segundos.</span></li>
+            <li><span class="mk">✓</span><span>O lead é qualificado, escolhe horário e chega pronto.</span></li>
+            <li><span class="mk">✓</span><span>Sua equipe assume só quando existe intenção real ou exceção.</span></li>
+          </ul>
+        </div>
       </div>
-    </div>
-  </section>
 
-  <!-- BENEFÍCIOS -->
-  <section class="section" id="beneficios">
-    <div class="container">
-      <div class="head center reveal">
-        <span class="eyebrow">O que muda</span>
-        <h2>O que muda na sua clínica em poucas semanas</h2>
-      </div>
-      <div class="cards">
-        <div class="card reveal"><div class="emoji">😮‍💨</div><h3>Equipe focada no paciente</h3><p>Sua equipe para de repetir as mesmas respostas o dia todo e volta a cuidar de quem já está na cadeira.</p></div>
-        <div class="card reveal"><div class="emoji">🌙</div><h3>Nenhum lead sem resposta</h3><p>Todo contato é atendido na hora, inclusive de madrugada, nos fins de semana e feriados.</p></div>
-        <div class="card reveal"><div class="emoji">🎯</div><h3>Leads já qualificados</h3><p>Os contatos com intenção real chegam prontos e priorizados. O curioso não ocupa o tempo da equipe.</p></div>
-        <div class="card reveal"><div class="emoji">🔁</div><h3>Follow-up que acontece</h3><p>O acompanhamento automático recupera o lead que hoje você simplesmente perde.</p></div>
-        <div class="card reveal"><div class="emoji">✅</div><h3>Menos falta na agenda</h3><p>Confirma presença e envia lembrete automaticamente. O horário marcado se transforma em paciente na cadeira.</p></div>
-        <div class="card reveal"><div class="emoji">📅</div><h3>Agenda mais cheia</h3><p>Mais avaliações e agendamentos com o <b>mesmo</b> investimento em anúncio.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- INTEGRAÇÕES -->
-  <section class="section soft integr" id="integracoes" style="padding-block:clamp(38px,5vw,60px)">
-    <div class="container">
-      <h2 style="font-size:clamp(1.3rem,2.6vw,1.7rem)">Funciona com o que você já usa</h2>
-      <p class="muted" style="margin-top:8px">Sem trocar de número, sem trocar de sistema e sem nenhum ajuste técnico da sua parte.</p>
-      <div class="integr-pills reveal">
-        <span class="ipill">💬 Seu WhatsApp atual</span>
-        <span class="ipill">📅 Google Agenda</span>
-        <span class="ipill">📸 Instagram e anúncios</span>
-        <span class="ipill">🌐 Seu site ou página</span>
-      </div>
     </div>
   </section>
 
@@ -622,31 +690,22 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
   <section class="section" id="como">
     <div class="container">
       <div class="head center reveal">
-        <span class="eyebrow">Como implantamos</span>
-        <h2>Simples para você. Nós fazemos o trabalho pesado.</h2>
+        <span class="eyebrow">Método Recepto</span>
+        <h2>Implementação pronta, sem tela em branco</h2>
       </div>
       <div class="steps">
-        <div class="step reveal"><div class="n">1</div><h3>Diagnóstico</h3><p>Em 15 minutos, mapeamos onde você perde agendamento hoje.</p></div>
-        <div class="step reveal"><div class="n">2</div><h3>Desenho do fluxo</h3><p>Criamos o roteiro de atendimento sob medida para os seus procedimentos.</p></div>
-        <div class="step reveal"><div class="n">3</div><h3>Montagem</h3><p>Conectamos a IA ao seu WhatsApp e à sua agenda. Você não precisa fazer nada técnico.</p></div>
-        <div class="step reveal"><div class="n">4</div><h3>No ar</h3><p>O Recepto começa a atender, filtrar e encaminhar os leads.</p></div>
-        <div class="step reveal"><div class="n">5</div><h3>Ajuste contínuo</h3><p>Acompanhamos os números e melhoramos as perguntas.</p></div>
+        <div class="step reveal"><div class="n">1</div><h3>Diagnóstico dos vazamentos</h3><p>Mapeamos onde o lead esfria, onde a equipe trava e onde a agenda perde oportunidade.</p></div>
+        <div class="step reveal"><div class="n">2</div><h3>Roteiro aprovado por você</h3><p>Escrevemos perguntas, respostas e limites do atendimento no tom da sua clínica.</p></div>
+        <div class="step reveal"><div class="n">3</div><h3>Automação nos bastidores</h3><p>Montamos o fluxo, conectamos WhatsApp e agenda, e deixamos tudo pronto para rodar.</p></div>
+        <div class="step reveal"><div class="n">4</div><h3>Teste no WhatsApp real</h3><p>Simulamos conversas, corrigimos falhas e só ativamos quando a experiência estiver segura.</p></div>
+        <div class="step reveal"><div class="n">5</div><h3>Ajuste contínuo</h3><p>Acompanhamos os primeiros atendimentos e refinamos perguntas, follow-up e passagem para humano.</p></div>
       </div>
-      <p class="reassure reveal">Você não precisa entender de tecnologia. Nós instalamos, testamos e entregamos tudo funcionando.</p>
-    </div>
-  </section>
-
-  <!-- GARANTIA / SEM RISCO -->
-  <section class="section" id="garantia">
-    <div class="container">
-      <div class="guarantee reveal">
-        <span class="eyebrow" style="background:rgba(255,255,255,.15);color:#eef0ff">Garantia dos 3 pontos</span>
-        <h2>Você não tem nada a perder no diagnóstico</h2>
-        <ul>
-          <li><span class="tick">✓</span><span>O diagnóstico é <b>gratuito e sem compromisso</b>.</span></li>
-          <li><span class="tick">✓</span><span>Se eu não apontar pelo menos <b>3 pontos onde sua clínica perde agendamento</b> hoje, encerramos por aqui e você não terá perdido nada além de 15 minutos.</span></li>
-          <li><span class="tick">✓</span><span>Você só avança se fizer sentido para você. Sem pressão e sem insistência de vendas.</span></li>
-        </ul>
+      <p class="reassure reveal">Você não precisa entender de tecnologia, escrever fluxo ou aprender plataforma. A entrega é o atendimento funcionando.</p>
+      <div class="integr-pills reveal" aria-label="Compatibilidade com a rotina atual">
+        <span class="ipill">💬 WhatsApp atual</span>
+        <span class="ipill">📅 Google Agenda</span>
+        <span class="ipill">📸 Instagram e anúncios</span>
+        <span class="ipill">🌐 Site ou página atual</span>
       </div>
     </div>
   </section>
@@ -661,25 +720,11 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
         <p class="stat">Responder na primeira hora deixa a qualificação <em>7× mais provável</em>. Em até 5 minutos, a chance chega a ser <em>21× maior</em> do que esperando meia hora.</p>
         <p class="calc-note">Fontes: Harvard Business Review (análise de 2.241 empresas) e estudo Lead Response Management (InsideSales/MIT).</p>
       </div>
-      <!-- FUNDADOR: completar sobrenome + foto real -->
       <div class="founder reveal">
         <div class="ava">C</div>
         <div class="fname">Caio</div>
         <div class="frole">Fundador do Recepto</div>
         <p>“Construo atendimentos com IA que respondem, qualificam e agendam. É o mesmo sistema que você pode testar agora nesta página, e acompanho cada implementação de perto.”</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CLÍNICAS PARCEIRAS FUNDADORAS (escassez honesta) -->
-  <section class="founding section" id="fundadoras">
-    <div class="container">
-      <div class="box reveal">
-        <span class="eyebrow" style="background:rgba(255,255,255,.12);color:#eef0ff">Vagas limitadas</span>
-        <h2>Estou selecionando as primeiras clínicas de estética parceiras</h2>
-        <p>Cada implementação sai com condição de lançamento e acompanhamento próximo. Eu cuido pessoalmente de cada uma para garantir o resultado. Por isso, são poucas vagas de propósito.</p>
-        <div class="pill-count"><span class="dot"></span> Poucos diagnósticos por semana</div>
-        <div style="margin-top:26px"><a href="#diagnostico" class="btn btn-cta btn-lg">Quero garantir minha vaga</a></div>
       </div>
     </div>
   </section>
@@ -697,7 +742,7 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
           <span class="price-badge">Condição fundadora</span>
           <div class="price-from">a partir de</div>
           <div class="price-value">R$ 297<span>/mês</span></div>
-          <div class="price-sub">Condição de lançamento para as primeiras clínicas parceiras</div>
+          <div class="price-sub">Não é acesso a uma plataforma em branco: inclui roteiro, implementação, conexão, testes e acompanhamento.</div>
           <ul class="price-list">
             <li>IA atende, qualifica e agenda 24 horas por dia no seu WhatsApp</li>
             <li>Confirmação, lembrete e recuperação de faltas</li>
@@ -705,7 +750,7 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
             <li>Roteiro sob medida, montagem e acompanhamento feitos por nós</li>
           </ul>
           <a href="#diagnostico" class="btn btn-cta btn-lg btn-block">Quero a condição fundadora</a>
-          <p class="price-foot">O plano ideal é definido no diagnóstico gratuito, de acordo com o volume da sua clínica.</p>
+          <p class="price-foot">Condição fundadora: nesta fase, abro poucas implementações com valor de lançamento e acompanhamento direto. Assim cada clínica entra com o atendimento bem ajustado antes de eu ampliar novas vagas.</p>
         </div>
       </div>
     </div>
@@ -725,8 +770,6 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
             <li><span class="mk">✓</span> Recebe leads por WhatsApp, Instagram ou site</li>
             <li><span class="mk">✓</span> Investe (ou vai investir) em tráfego pago</li>
             <li><span class="mk">✓</span> Quer aumentar a taxa de agendamento sem contratar mais pessoas</li>
-            <li><span class="mk">✓</span> Sente que a equipe perde tempo com curioso</li>
-            <li><span class="mk">✓</span> Quer organizar o atendimento antes de escalar anúncio</li>
             <li><span class="mk">✓</span> Atende harmonização, botox, preenchimento, limpeza de pele, corporal, laser ou outros procedimentos estéticos com avaliação</li>
           </ul>
         </div>
@@ -735,7 +778,6 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
           <ul>
             <li><span class="mk">✕</span> Só quer “ter um chatbot” para dizer que tem</li>
             <li><span class="mk">✕</span> Procura automação genérica, sem estratégia e sem qualificação</li>
-            <li><span class="mk">✕</span> Não está disposto a olhar os números do próprio atendimento</li>
             <li><span class="mk">✕</span> Quer algo “de qualquer jeito”, sem pensar na experiência do paciente</li>
           </ul>
         </div>
@@ -752,13 +794,10 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
       </div>
       <div class="faq" id="faqList">
         <details class="qa reveal"><summary>Vai parecer um robô falando com meu paciente? <span class="plus"></span></summary><div class="ans"><p>Não. O roteiro é escrito no tom da sua clínica, e a maioria dos leads nem percebe. Quando o assunto exige, a conversa vai direto para a sua equipe.</p></div></details>
-        <details class="qa reveal"><summary>Funciona para os meus procedimentos? <span class="plus"></span></summary><div class="ans"><p>O Recepto é feito para clínica de estética: harmonização, botox, preenchimento, limpeza de pele, tratamentos corporais, laser, depilação e mais. O fluxo é montado sob medida para os procedimentos que você atende, no tom da sua clínica.</p></div></details>
-        <details class="qa reveal"><summary>Preciso trocar meu número ou meu site? <span class="plus"></span></summary><div class="ans"><p>Não. O Recepto se adapta ao WhatsApp e ao site que você já usa hoje.</p></div></details>
+        <details class="qa reveal"><summary>Eu preciso montar fluxos ou aprender alguma plataforma? <span class="plus"></span></summary><div class="ans"><p>Não. Essa é justamente a diferença: você não compra uma tela em branco. Nós desenhamos o atendimento, montamos a automação, conectamos as etapas e entregamos tudo pronto para rodar.</p></div></details>
         <details class="qa reveal"><summary>Isso substitui minha secretária? <span class="plus"></span></summary><div class="ans"><p>Não. Pelo contrário: ele libera a sua secretária. O Recepto filtra o curioso e as perguntas repetidas, e a sua equipe recebe apenas o que importa, já mais preparada.</p></div></details>
         <details class="qa reveal"><summary>Quanto tempo para ficar no ar? <span class="plus"></span></summary><div class="ans"><p>Depois do diagnóstico, a montagem costuma levar poucos dias. Nós instalamos, testamos e entregamos tudo funcionando.</p></div></details>
-        <details class="qa reveal"><summary>E se a IA responder algo errado? <span class="plus"></span></summary><div class="ans"><p>O Recepto trabalha com roteiro aprovado por você e escopo restrito: não inventa preço, não dá conselho médico e não promete resultado. Quando a conversa foge do roteiro, ele transfere para a sua equipe na hora.</p></div></details>
-        <details class="qa reveal"><summary>Já uso um chatbot ou uma plataforma de atendimento. Vale trocar? <span class="plus"></span></summary><div class="ans"><p>Se o que você tem é robô de menu ou uma ferramenta que você mesmo precisa configurar, o diagnóstico mostra, lado a lado, o que mudaria com uma IA sob medida. E sem compromisso de trocar: em muitos casos, dá para aproveitar parte do que você já usa.</p></div></details>
-        <details class="qa reveal"><summary>Quanto custa? <span class="plus"></span></summary><div class="ans"><p>O diagnóstico é gratuito e sem compromisso. Os planos são apresentados na conversa, de acordo com o volume da sua clínica, e custam uma fração de uma recepcionista contratada (que, entre salário e encargos, passa de R$ 2.300 por mês). Sem taxa escondida. Você decide sem pressão.</p></div></details>
+        <details class="qa reveal"><summary>E se a IA responder algo errado? <span class="plus"></span></summary><div class="ans"><p>O Recepto trabalha com roteiro aprovado por você e escopo restrito: não inventa preço, não dá conselho médico, não promete resultado e respeita as regras do seu conselho de classe (CFM, CFO, CFBM). Quando a conversa foge do escopo, ele transfere para a sua equipe na hora.</p></div></details>
         <details class="qa reveal"><summary>E a LGPD / dados dos pacientes? <span class="plus"></span></summary><div class="ans"><p>Como clínica lida com informação sensível, o fluxo coleta apenas o necessário, informa o uso dos dados e nunca faz promessa médica ou diagnóstico automático. O atendimento humano continua com você.</p></div></details>
       </div>
     </div>
@@ -777,6 +816,13 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
           <li><span class="tick">✓</span> Quais perguntas filtram melhor cada contato</li>
           <li><span class="tick">✓</span> Como transformar seu WhatsApp e seu site em um processo comercial de verdade</li>
         </ul>
+        <div class="trust-strip reveal" aria-label="Segurança e controle da implementação">
+          <div class="trust-item"><span>✓</span> Se eu não apontar 3 vazamentos claros no atendimento, paramos por ali</div>
+          <div class="trust-item"><span>✓</span> Roteiro aprovado por você antes de ir ao ar</div>
+          <div class="trust-item"><span>✓</span> Transferência para humano quando a conversa sai do escopo</div>
+          <div class="trust-item"><span>✓</span> Sem promessa médica, diagnóstico automático ou preço inventado</div>
+          <div class="trust-item"><span>✓</span> Dados usados apenas para o diagnóstico e contato</div>
+        </div>
       </div>
 
       <div class="formcard reveal">
@@ -823,17 +869,17 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
           <div id="step2" hidden>
             <h3>Para onde enviamos seu diagnóstico?</h3>
             <div class="field">
-              <label for="nome">Nome</label>
+              <label for="nome">Nome <span class="req" aria-hidden="true">*</span></label>
               <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome completo" required>
             </div>
             <div class="field">
-              <label for="whats">WhatsApp</label>
+              <label for="whats">WhatsApp <span class="req" aria-hidden="true">*</span></label>
               <input id="whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required>
               <span class="hint">É por aqui que retornamos e, se fizer sentido, marcamos a conversa.</span>
               <span class="err" id="whatsErr">Confira o número do WhatsApp. Use DDD + número, por exemplo: (11) 99999-9999</span>
             </div>
             <div class="field">
-              <label for="tipo">Principais procedimentos</label>
+              <label for="tipo">Principais procedimentos <span class="req" aria-hidden="true">*</span></label>
               <input id="tipo" name="tipo" type="text" placeholder="Ex: harmonização, limpeza de pele, corporal…" required>
             </div>
             <div class="field">
@@ -842,6 +888,7 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
             </div>
             <input class="hp" type="text" name="empresa_site" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button type="submit" class="btn btn-cta btn-block btn-lg">Receber meu diagnóstico gratuito</button>
+            <p class="err" id="formErr" style="text-align:center;margin-top:10px" role="alert">Não foi possível enviar agora. Confira sua conexão e tente de novo.</p>
             <div class="urgency">⏳ Fazemos poucos diagnósticos por semana para manter a qualidade. Garanta o seu.</div>
             <p class="form-foot">🔒 Seus dados são usados apenas para este contato. Nada de spam.</p>
             <button type="button" class="btn btn-ghost btn-block" id="backStep1" style="margin-top:10px;font-size:.9rem;padding:11px">← Voltar</button>
@@ -957,9 +1004,12 @@ function reptoAttr(){
     document.getElementById('vLeads').textContent=l;
     document.getElementById('vNoResp').textContent=p+'%';
     document.getElementById('vTicket').textContent=fmt(t);
-    var mes=l*(p/100)*0.2*t; /* 2 de cada 10 leads bem atendidos viram paciente (conservador) */
+    var ag=Math.max(1,Math.round(l*(p/100)*0.2)); /* 2 de cada 10 leads bem atendidos viram paciente (conservador) */
+    var mes=ag*t;
     document.getElementById('calcMoney').textContent=fmt(mes)+' ';
     document.getElementById('calcYear').textContent=fmt(mes*12)+' por ano';
+    var appts=document.getElementById('calcAppts');
+    if(appts) appts.textContent=ag+' '+(ag===1?'agendamento pode':'agendamentos podem')+' estar escapando';
   }
   [leads,noresp,ticket].forEach(function(el){el.addEventListener('input',calc);});
   calc();
@@ -998,18 +1048,42 @@ function reptoAttr(){
   /* n8n: criar workflow com nó Webhook (POST, path: recepto-lead) para receber este payload */
   var LEAD_WEBHOOK='https://n8n.metodomentedesligada.com/webhook/recepto-lead';
 
+  /* Máscara de telefone BR: (DD) 9XXXX-XXXX enquanto digita */
+  (function(){
+    var w=document.getElementById('whats'); if(!w) return;
+    w.addEventListener('input', function(){
+      var d=w.value.replace(/\D/g,'').slice(0,11), out='';
+      if(d.length>0) out='('+d.slice(0,2);
+      if(d.length>=2) out+=') ';
+      if(d.length>2) out+=d.slice(2,7);
+      if(d.length>=8) out+='-'+d.slice(7,11);
+      w.value=out;
+    });
+  })();
+
+  function reptoShowThankyou(){
+    form.hidden=true;
+    var ty=document.getElementById('thankyou');
+    ty.hidden=false;
+    ty.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    if(sent) return; /* trava anti-duplicidade: 1 Lead por envio, nao importa quantos cliques */
+    if(sent) return; /* trava anti-duplicidade: 1 Lead por envio */
     var nome=document.getElementById('nome'), whats=document.getElementById('whats'), tipo=document.getElementById('tipo');
+    var whatsErr=document.getElementById('whatsErr'), formErr=document.getElementById('formErr');
     if(!nome.value.trim()){nome.focus();nome.style.borderColor='#e5533c';return;}
-    var dig=whats.value.replace(/\D/g,''), whatsErr=document.getElementById('whatsErr');
-    if(dig.length<10||dig.length>13){whats.focus();whats.style.borderColor='#e5533c';if(whatsErr)whatsErr.style.display='block';return;}
+    var dig=whats.value.replace(/\D/g,'');
+    /* celular BR = exatamente 11 dígitos (DDD + 9 + número) */
+    if(dig.length!==11){whats.focus();whats.style.borderColor='#e5533c';if(whatsErr)whatsErr.style.display='block';return;}
     if(whatsErr)whatsErr.style.display='none';
     if(!tipo.value.trim()){tipo.focus();tipo.style.borderColor='#e5533c';return;}
 
-    /* honeypot: bot preencheu o campo invisível -> finge sucesso e não envia */
     var hp=form.querySelector('.hp');
+    /* honeypot: bot preencheu o campo invisível -> finge sucesso, não envia */
+    if(hp && hp.value){ reptoShowThankyou(); return; }
+
     var attr=reptoAttr();
     var eventId='lead.'+Date.now()+'.'+Math.random().toString(36).slice(2);
     var payload={
@@ -1017,26 +1091,87 @@ function reptoAttr(){
       tipo:tipo.value.trim(), cidade:document.getElementById('cidade').value.trim(),
       recebe_leads:answers.q1||'', trafego_pago:answers.q2||'', gargalo:answers.q3||'',
       origem:'landing-recepto',
-      /* atribuição p/ Meta CAPI: fbc/fbp/fbclid + event_id p/ dedupe com o pixel do navegador */
       event_id:eventId, event_source_url:location.href, referrer:document.referrer||'', user_agent:navigator.userAgent,
       fbp:attr.fbp, fbc:attr.fbc, fbclid:attr.fbclid, gclid:attr.gclid, ttclid:attr.ttclid,
       utms:attr.utms
     };
-    if(!hp || !hp.value){
-      sent=true;
-      try{
-        fetch(LEAD_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true})
-          .catch(function(){});
-      }catch(_){}
-      if(window.fbq){ fbq('track','Lead',{content_name:'Diagnóstico Recepto'},{eventID:eventId}); }
-    }
-    form.hidden=true;
-    document.getElementById('thankyou').hidden=false;
-    document.getElementById('thankyou').scrollIntoView({behavior:'smooth',block:'center'});
+
+    var submitBtn=form.querySelector('button[type=submit]'), btnLabel=submitBtn?submitBtn.textContent:'';
+    sent=true;
+    if(formErr) formErr.style.display='none';
+    if(submitBtn){ submitBtn.disabled=true; submitBtn.textContent='Enviando…'; }
+
+    fetch(LEAD_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){ if(!r.ok) throw new Error('status '+r.status); })
+      .then(function(){
+        /* só aqui o lead está confirmado: dispara o pixel e mostra o obrigado */
+        if(window.fbq){ fbq('track','Lead',{content_name:'Diagnóstico Recepto'},{eventID:eventId}); }
+        reptoShowThankyou();
+      })
+      .catch(function(){
+        /* falha de conexão/servidor: destrava o botão e avisa, sem fingir que enviou */
+        sent=false;
+        if(submitBtn){ submitBtn.disabled=false; submitBtn.textContent=btnLabel; }
+        if(formErr) formErr.style.display='block';
+      });
   });
 })();
 
-/* (chat animado removido: a demo agora usa prints reais) */
+/* Demo animada do hero: mostra o fluxo pronto sem abrir popup nem depender de vídeo */
+(function(){
+  var chats=document.querySelectorAll('[data-chat-demo]');
+  if(!chats.length) return;
+  var reduce=false;
+  try{ reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(_){}
+
+  chats.forEach(function(chat){
+    var isMobile=false;
+    try{ isMobile=window.matchMedia('(max-width: 640px)').matches; }catch(_){}
+    var msgs=Array.prototype.slice.call(chat.querySelectorAll('.msg')).filter(function(msg){
+      return !(isMobile && msg.classList.contains('hide-mobile-msg'));
+    });
+    var typing=chat.querySelector('.typing');
+    if(reduce){
+      msgs.forEach(function(m){m.classList.add('show');});
+      if(typing) typing.style.display='none';
+      return;
+    }
+
+    var index=0, timers=[];
+    function clearTimers(){ timers.forEach(function(t){clearTimeout(t);}); timers=[]; }
+    function wait(fn, ms){ timers.push(setTimeout(fn, ms)); }
+    function reset(){
+      clearTimers();
+      msgs.forEach(function(m){m.classList.remove('show');});
+      chat.classList.remove('is-typing');
+      index=0;
+      wait(next, 350);
+    }
+    function next(){
+      if(document.hidden) return;
+      chat.classList.add('is-typing');
+      wait(function(){
+        chat.classList.remove('is-typing');
+        if(msgs[index]) msgs[index].classList.add('show');
+        index++;
+        if(index<msgs.length){
+          wait(next, index===1 ? 650 : 920);
+        }else{
+          wait(reset, 4200);
+        }
+      }, index===0 ? 420 : 620);
+    }
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden){
+        clearTimers();
+        chat.classList.remove('is-typing');
+      }else{
+        reset();
+      }
+    });
+    reset();
+  });
+})();
 </script>
 </body>
 </html>
