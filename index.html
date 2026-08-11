@@ -987,7 +987,7 @@ document.addEventListener('click', function(e){
 (function(){
   try{
     var sp=new URLSearchParams(location.search), store=JSON.parse(localStorage.getItem('recepto_attr')||'{}');
-    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','ttclid','msclkid'].forEach(function(k){
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','fbclid','gclid','ttclid','msclkid','oai_ad_group_id','oai_account_id'].forEach(function(k){
       var v=sp.get(k); if(v){ store[k]=v; }
     });
     if(!store._landing) store._landing=location.href;
@@ -997,7 +997,7 @@ document.addEventListener('click', function(e){
 function reptoCookie(n){try{var m=document.cookie.match('(^|;)\\s*'+n.replace(/[.$?*|{}()\[\]\\\/+^]/g,'\\$&')+'\\s*=\\s*([^;]+)');return m?decodeURIComponent(m.pop()):'';}catch(_){return '';}}
 function reptoAttr(){
   var a={}; try{a=JSON.parse(localStorage.getItem('recepto_attr')||'{}');}catch(_){}
-  try{var sp=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','ttclid','msclkid'].forEach(function(k){var v=sp.get(k); if(v) a[k]=v;});}catch(_){}
+  try{var sp=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','fbclid','gclid','ttclid','msclkid','oai_ad_group_id','oai_account_id'].forEach(function(k){var v=sp.get(k); if(v) a[k]=v;});}catch(_){}
   var fbp=reptoCookie('_fbp'), fbc=reptoCookie('_fbc');
   /* fallback oficial da Meta: se o cookie _fbc ainda não existe mas veio fbclid, monta fb.1.<ts>.<fbclid> */
   if(!fbc && a.fbclid){ fbc='fb.1.'+Date.now()+'.'+a.fbclid; }
