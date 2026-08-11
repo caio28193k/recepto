@@ -979,7 +979,7 @@ document.addEventListener('click', function(e){
     reptoTrackCustom('DemoQualificationStarted',{placement:a.getAttribute('data-wa-cta')});
     /* Caminho principal desta página: quase todo o lead entra por aqui, não pelo
        formulário. Sem isto o pixel quase não veria conversão nenhuma. */
-    reptoOaiq('registration_completed', { type:'customer_action', amount:0, currency:'USD' });
+    reptoOaiq('lead_created', { type:'customer_action' });
   }
 }, true);
 
@@ -1156,9 +1156,9 @@ function reptoAttr(){
         if(timeout) clearTimeout(timeout);
         if(window.fbq) fbq('track','Lead',{content_name:'Recepto - formulário alternativo'},{eventID:eventId});
         reptoTrackCustom('FallbackFormSubmitted',{source:'landing'});
-        /* Só aqui, depois de o servidor confirmar persisted=true. É o registo
-           que de facto se completou. */
-        reptoOaiq('registration_completed', { type:'customer_action', amount:0, currency:'USD' });
+        /* Só aqui, depois de o servidor confirmar persisted=true. É o lead
+           que de facto ficou registado. */
+        reptoOaiq('lead_created', { type:'customer_action' });
         reptoShowThankyou();
       })
       .catch(function(){
